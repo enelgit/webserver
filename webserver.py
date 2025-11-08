@@ -335,5 +335,36 @@ async def scale_read(request: Request):
     })
 
 
+# Hardware proxy endpoints (with /hw_proxy/ prefix for Odoo compatibility)
+@app.get("/hw_proxy/hello")
+async def hw_proxy_hello():
+    """Simple ping endpoint with hw_proxy prefix"""
+    return PlainTextResponse("ping")
+
+
+@app.post("/hw_proxy/handshake")
+async def hw_proxy_handshake(request: Request):
+    """JSON-RPC handshake with hw_proxy prefix"""
+    return await handshake(request)
+
+
+@app.post("/hw_proxy/status_json")
+async def hw_proxy_status_json(request: Request):
+    """Return status of peripherals with hw_proxy prefix"""
+    return await status_json(request)
+
+
+@app.post("/hw_proxy/scale_read")
+async def hw_proxy_scale_read(request: Request):
+    """Read scale with JSON-RPC format with hw_proxy prefix"""
+    return await scale_read(request)
+
+
+@app.get("/hw_proxy/weighting_read_kg")
+async def hw_proxy_weighting_read_kg(jsonp: Optional[str] = None):
+    """Read weight from scale with hw_proxy prefix"""
+    return await weighting_read_kg(jsonp)
+
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=PORT)
